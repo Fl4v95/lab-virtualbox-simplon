@@ -20,7 +20,7 @@ Voici les 3 machines virtuelles (VMs) qui composent mon réseau local :
 | Machine | Rôle dans le réseau | Adresse IP | Système d'exploitation |
 | :--- | :--- | :--- | :--- |
 | **srv-simplon** | Contrôleur de Domaine (AD), DNS, NPS | `10.0.10.10` | Windows Server |
-| **OPNsense** | Routeur, Pare-feu, Client RADIUS | `10.0.10.1` | FreeBSD (OPNsense) |
+| **OPNsense** | Routeur, Pare-feu, Client RADIUS | `10.0.10.254` | FreeBSD (OPNsense) |
 | **debian-srv** | Machine cliente/serveur de fichiers liés | `10.0.10.20` | Linux Debian 12 |
 
 ---
