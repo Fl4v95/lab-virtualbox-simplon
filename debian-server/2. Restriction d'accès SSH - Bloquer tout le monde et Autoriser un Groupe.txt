@@ -1,0 +1,5 @@
+# 1. On bloque l'accès à tous les comptes du domaine par défaut
+realm deny --all
+
+# 2. On autorise spécifiquement le groupe G_Apprenants
+realm permit -g "G_Apprenants@simplon.local"

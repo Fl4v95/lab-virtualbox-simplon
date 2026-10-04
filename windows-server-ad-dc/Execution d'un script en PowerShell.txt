@@ -1,0 +1,6 @@
+# modifie la politique de sécurité pour la session PowerShell actuelle
+Set-ExecutionPolicy Unrestricted -Scope Process -Force
+& "C:\Scripts\monScript.ps1"
+
+# ignore complètement les restrictions de sécurité pour cette exécution précise
+powershell.exe -ExecutionPolicy Bypass -File "C:\Scripts\monScript.ps1"

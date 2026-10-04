@@ -1,0 +1,34 @@
+config des fichiers :
+/etc/network/interfaces
+/etc/resolv.conf
+
+apt update && apt install -y realmd sssd sssd-tools adcli krb5-user packagekit samba-common-bin
+realm join -U Administrator simplon.local
+realm list
+id Administrateur@simplon.local
+id lmartin@simplon.local
+pam-auth-update --enable mkhomedir
+su - lmartin@simplon.local
+
+Problèmes rencontrés : 
+
+1.Quitter l'ancien domaine
+realm leave billu.lan
+
+2.Procédure de déblocage
+#Forcer l'arrêt du processus realmd bloqué
+killall realm
+systemctl restart realmd
+#Nettoyer les résidus de sssd
+systemctl stop sssd
+rm -f /var/lib/sss/db/*
+systemctl start sssd
+
+3.Forcer la jonction sans installer de paquets (Sans Internet)
+realm join -U Administrateur simplon.local --install=/ --verbose
+
+4.Activer et redémarrer SSSD
+#Le message « utilisateur inexistant » indique que le service SSSD n'est pas encore actif
+systemctl enable sssd --now
+systemctl restart sssd
+systemctl status sssd
